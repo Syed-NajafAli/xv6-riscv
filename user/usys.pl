@@ -43,3 +43,6 @@ entry("sbrk");
 entry("pause");
 entry("uptime");
 entry("sync");
+entry("sec_register");
+entry("sec_stats");
+entry("sec_unregister");

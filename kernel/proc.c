@@ -330,6 +330,8 @@ kexit(int status)
   if (p == initproc)
     panic("init exiting");
 
+  sec_proc_exit(p->pid);   // SEC: free this process's capsules
+
   // Close all open files.
   for (int fd = 0; fd < NOFILE; fd++) {
     if (p->ofile[fd]) {

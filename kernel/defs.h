@@ -171,6 +171,11 @@ int             copyinstr(pagetable_t, uint64, char *, uint64, uint64);
 int             ismapped(pagetable_t, uint64);
 uint64          vmfault(pagetable_t, uint64, uint64, int);
 
+// sec.c (Safe Extension Capsule)
+void            sec_init(void);
+void            sec_hook(int, int);
+void            sec_proc_exit(int);
+
 // plic.c
 void            plicinit(void);
 void            plicinithart(void);

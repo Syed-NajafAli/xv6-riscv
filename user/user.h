@@ -25,6 +25,11 @@ char *sys_sbrk(int, int);
 int pause(int);
 int uptime(void);
 int sync(void);
+struct sec_insn;
+struct sec_stat;
+int sec_register(struct sec_insn *, int, int);
+int sec_stats(int, struct sec_stat *);
+int sec_unregister(int);
 
 // ulib.c
 int stat(const char *, struct stat *);

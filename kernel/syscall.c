@@ -103,6 +103,9 @@ extern uint64 sys_link(void);
 extern uint64 sys_mkdir(void);
 extern uint64 sys_close(void);
 extern uint64 sys_sync(void);
+extern uint64 sys_sec_register(void);
+extern uint64 sys_sec_stats(void);
+extern uint64 sys_sec_unregister(void);
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
@@ -130,6 +133,9 @@ static uint64 (*syscalls[])(void) = {
   [SYS_mkdir]   = sys_mkdir,
   [SYS_close]   = sys_close,
   [SYS_sync]    = sys_sync,
+  [SYS_sec_register]   = sys_sec_register,
+  [SYS_sec_stats]      = sys_sec_stats,
+  [SYS_sec_unregister] = sys_sec_unregister,
   // clang-format on
 };
 
@@ -140,6 +146,7 @@ syscall(void)
   struct proc *p = myproc();
 
   num = p->trapframe->a7;
+  sec_hook(p->pid, num);   // SEC: run extensions attached to this process
   if (num > 0 && num < NELEM(syscalls) && syscalls[num]) {
     // Use num to lookup the system call function for num, call it,
     // and store its return value in p->trapframe->a0
