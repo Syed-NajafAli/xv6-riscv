@@ -146,8 +146,11 @@ syscall(void)
   struct proc *p = myproc();
 
   num = p->trapframe->a7;
-  sec_hook(p->pid, num);   // SEC: run extensions attached to this process
   if (num > 0 && num < NELEM(syscalls) && syscalls[num]) {
+    if (num != SYS_sec_register && num != SYS_sec_stats &&
+        num != SYS_sec_unregister) {
+      sec_hook(p, num); // SEC: run extensions attached to this process
+    }
     // Use num to lookup the system call function for num, call it,
     // and store its return value in p->trapframe->a0
     p->trapframe->a0 = syscalls[num]();

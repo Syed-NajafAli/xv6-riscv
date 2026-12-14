@@ -123,6 +123,7 @@ allocproc(void)
 
 found:
   p->pid = allocpid();
+  p->sec_count = 0;
   p->state = USED;
 
   // Allocate a trapframe page.
@@ -163,6 +164,7 @@ freeproc(struct proc *p)
   p->pagetable = 0;
   p->sz = 0;
   p->pid = 0;
+  p->sec_count = 0;
   p->name[0] = 0;
   p->chan = 0;
   p->killed = 0;
@@ -330,7 +332,7 @@ kexit(int status)
   if (p == initproc)
     panic("init exiting");
 
-  sec_proc_exit(p->pid);   // SEC: free this process's capsules
+  sec_proc_exit(p); // SEC: free this process's capsules
 
   // Close all open files.
   for (int fd = 0; fd < NOFILE; fd++) {

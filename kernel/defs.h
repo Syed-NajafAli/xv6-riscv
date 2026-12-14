@@ -173,8 +173,8 @@ uint64          vmfault(pagetable_t, uint64, uint64, int);
 
 // sec.c (Safe Extension Capsule)
 void            sec_init(void);
-void            sec_hook(int, int);
-void            sec_proc_exit(int);
+void            sec_hook(struct proc*, int);
+void            sec_proc_exit(struct proc*);
 
 // plic.c
 void            plicinit(void);
